@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Âm thanh")]
     [SerializeField] private AudioSource audioSource; 
-    [SerializeField] private AudioClip jumpSound;
+    [SerializeField] private AudioClip[] jumpSounds;
 
     [Header("Kiểm tra mặt đất")]
     [SerializeField] private Transform groundCheck;
@@ -72,10 +72,12 @@ public class PlayerController : MonoBehaviour
 
         if (_jumpPressed)
         {
-            if (audioSource != null && jumpSound != null)
+            if (audioSource != null && jumpSounds != null && jumpSounds.Length > 0)
             {
-                audioSource.PlayOneShot(jumpSound);
+                int randomIndex = Random.Range(0, jumpSounds.Length);
+                audioSource.PlayOneShot(jumpSounds[randomIndex]);
             }
+
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             _jumpPressed = false;
         }
@@ -121,7 +123,7 @@ public class PlayerController : MonoBehaviour
             if (finalTotalText) finalTotalText.text = "TOTAL: " + total;
         }
 
-        // Hiện bảng Game Over
+
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(true);

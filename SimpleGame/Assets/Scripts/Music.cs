@@ -3,6 +3,7 @@ using UnityEngine;
 public class Music : MonoBehaviour
 {
     public static Music instance;
+    public AudioClip levelBGM;
 
     void Awake()
     {
@@ -25,6 +26,14 @@ public class Music : MonoBehaviour
             audioSource.Stop(); 
             audioSource.clip = newClip;
             audioSource.Play(); 
+        }
+    }
+
+    public void PlayLevelMusic()
+    {
+        if (levelBGM != null)
+        {
+            ChangeMusic(levelBGM);
         }
     }
 }
